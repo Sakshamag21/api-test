@@ -15,6 +15,7 @@ class UserOut(BaseModel):
     name: str
     email: str
     password_status: str
+    summarization_count: int
 
     class Config:
         from_attributes = True

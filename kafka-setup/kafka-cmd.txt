@@ -1,0 +1,11 @@
+kafka-topics.sh \
+--bootstrap-server localhost:9092 \
+--alter \
+--topic user-password \
+--partitions 4
+
+
+docker exec -it kafka-setup_kafka_1 kafka-topics \
+--bootstrap-server localhost:9092 \
+--describe \
+--topic user-password

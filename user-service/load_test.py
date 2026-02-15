@@ -4,7 +4,7 @@ import httpx
 import random
 import string
 
-API_URL = "http://127.0.0.1:8000/users/"
+API_URL = "http://3.110.92.25:8000/users/"
 TOTAL_REQUESTS = 2000
 CONCURRENCY = 25  # number of parallel requests
 

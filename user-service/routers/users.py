@@ -73,3 +73,21 @@ def update_user(
     db.commit()
     db.refresh(user)
     return user
+
+@router.put("/summarization/{user_id}")
+def update_summarization_count(
+    user_id:int,
+    db:Session=Depends(get_db)
+):
+    user=db.query(User).filter(User.id==user_id).first()
+    if not User:
+        raise HTTPException(status_code=404, detail="User not Found")
+
+    if user.summarization_count<5:
+        user.summarization_count= user.summarization_count+1
+    else:
+        raise HTTPException(status_code=403, details="User have reached limit for summarization")
+    
+    db.commit()
+    db.refresh(user)
+    return {"result":True}
