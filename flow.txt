@@ -1,0 +1,12 @@
+User Registration
+1- Load test will create a user using user service api
+2- Before creation of user the user service will attempt an insertion as the db accepts emails to be unique and is also secondary indexed
+3- If insertion is successful great else it will return a user exsist or connection problem error
+
+Summarization
+4- After user is registered it will be given 5 text summarization
+5- Load test will call the summarization service which will check if user is allowed for text summarization or not.
+6- If allowed, it will update the counter and push it to kafka as request for summarization
+7- The model service will consume the kafka request and will process the summarizations on the batch of 64 which takes 3.6 sec on 1 consumer.
+8- Once batch is processed it will be pushed to cassandra which has partitioned on id
+9- Load test will keep on checking based on the id after every 10sec
